@@ -1,0 +1,33 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - run: ./gradlew test assemble --no-daemon --console=plain
+      - name: Test on a two-node cluster
+        run: |
+          ./gradlew run --no-daemon --console=plain > cluster.log 2>&1 &
+          for i in $(seq 1 120); do
+            curl -fs 'localhost:9200/_cluster/health?wait_for_nodes=2&timeout=5s' > /dev/null && break
+            sleep 5
+          done
+          python3 scripts/smoke-test.py http://localhost:9200
+          python3 scripts/join-sort-bruteforce.py http://localhost:9200 20 1
+      - if: failure()
+        run: tail -200 cluster.log || true

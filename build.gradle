@@ -1,0 +1,50 @@
+buildscript {
+    ext {
+        esVersion = new File(projectDir, 'elasticsearch.version').text.trim()
+    }
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath "org.elasticsearch.gradle:build-tools:${esVersion}"
+    }
+}
+
+plugins {
+    id 'java'
+}
+
+apply plugin: 'elasticsearch.esplugin'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+esplugin {
+    name = pluginName
+    description = pluginDescription
+    version = pluginVersion
+    classname = pluginClassname
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'it.unimi.dsi:fastutil-core:8.5.13'
+    // Compressed sets of join keys, on the wire and in heap.
+    implementation 'org.roaringbitmap:RoaringBitmap:1.3.0'
+
+    testImplementation "org.elasticsearch.test:framework:${esVersion}"
+}
+
+// `./gradlew run` starts a two-node cluster with the plugin installed, for trying it out.
+testClusters {
+    runTask {
+        testDistribution = 'DEFAULT'
+        numberOfNodes = 2
+        setting 'xpack.security.enabled', 'false'
+    }
+}
