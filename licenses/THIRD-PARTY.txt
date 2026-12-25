@@ -1,0 +1,5 @@
+The plugin zip includes these libraries, unmodified, under the Apache License 2.0.
+The licence text is in APACHE-2.0.txt.
+
+- fastutil-core 8.5.13, https://github.com/vigna/fastutil
+- RoaringBitmap 1.3.0, https://github.com/RoaringBitmap/RoaringBitmap

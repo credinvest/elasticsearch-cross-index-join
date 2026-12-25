@@ -32,19 +32,15 @@ Read the [limits](#limits) before you start. The main ones: it runs on Elasticse
 
 ## Install
 
-There is no prebuilt download yet. Build it with Java 17:
+On **every** node, with Elasticsearch 8.11.4:
 
 ```sh
-./gradlew assemble
+bin/elasticsearch-plugin install https://github.com/credinvest/elasticsearch-cross-index-join/releases/download/v0.1.0/cross-index-join-0.1.0-es8.11.4.zip
 ```
 
-Then, on **every** node:
+Restart each node afterwards. All nodes must run the same version of the plugin. The [releases page](https://github.com/credinvest/elasticsearch-cross-index-join/releases) also has a SHA-256 checksum for the zip.
 
-```sh
-bin/elasticsearch-plugin install file:///path/to/build/distributions/cross-index-join.zip
-```
-
-Restart each node afterwards. All nodes must run the same version of the plugin.
+To build it yourself, use Java 17 and run `./gradlew assemble`. The zip is written to `build/distributions/cross-index-join.zip`; install it with a `file:///` URL.
 
 To try it without touching a cluster of yours, start a two-node one with the plugin installed, then run every example on this page against it:
 
@@ -145,4 +141,4 @@ The [settings](docs/settings.md) are all dynamic. [How it works](docs/how-it-wor
 
 ## Licence
 
-[MIT](LICENSE). Built at [CRED](https://credplatform.com). Not affiliated with Elastic.
+[MIT](LICENSE). The zip also contains two [Apache 2.0 libraries](licenses/THIRD-PARTY.txt). Built at [CRED](https://credplatform.com). Not affiliated with Elastic.

@@ -40,6 +40,14 @@ dependencies {
     testImplementation "org.elasticsearch.test:framework:${esVersion}"
 }
 
+// The licences of the plugin and of the libraries inside the zip.
+tasks.named('bundlePlugin') {
+    from('LICENSE') {
+        rename { 'LICENSE.txt' }
+    }
+    from('licenses')
+}
+
 // `./gradlew run` starts a two-node cluster with the plugin installed, for trying it out.
 testClusters {
     runTask {
