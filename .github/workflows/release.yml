@@ -20,12 +20,16 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - name: Check that the tag matches pluginVersion
+      - name: Check that the tag is on main and matches pluginVersion
         run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           version=$(sed -n 's/^pluginVersion *= *//p' gradle.properties)
           test "$GITHUB_REF_NAME" = "v$version"
           echo "ZIP=cross-index-join-$version-es$(cat elasticsearch.version).zip" >> "$GITHUB_ENV"
